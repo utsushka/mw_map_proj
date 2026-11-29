@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, useImperativeHandle, forwardRef } from 'react';
 import { THEMES, REGIONS } from '../data/catalog.js';
-import { WORLD, ISLAND_D, MAIN_W_D, MAIN_S_D, MAIN_NE_D, SOL_D, ISLETS, REG_ELLIPSES, REG_LABELS, SEA_LABELS, FOYADAS, RIVER_D, ROADS } from '../data/geography.js';
+import { WORLD, ISLAND_D, MAIN_W_D, MAIN_S_D, MAIN_NE_D, SOL_D, ISLETS, REG_ELLIPSES, REG_LABELS, SEA_LABELS, FOYADAS, } from '../data/geography.js';
 import { clamp, easeIO, cellOf, REDUCED, GRAIN_URL } from '../lib/utils.js';
 import { I } from '../lib/icons.jsx';
 import Marker from './Marker.jsx';
@@ -235,10 +235,8 @@ const MapView = forwardRef(function MapView(props, ref){
         <g fill="none" strokeLinecap="round">
           {FOYADAS.map((d,i)=><path key={i} d={d} stroke={T.foyada} strokeWidth="7"/>)}
           {FOYADAS.map((d,i)=><path key={'t'+i} d={d} stroke={T.foyada} strokeWidth="2" opacity=".8"/>)}
-          <path d={RIVER_D} stroke={T.river} strokeWidth="4.5" opacity=".75"/>
           <ellipse cx="795" cy="625" rx="27" ry="15" fill={T.river} opacity=".55"/>
           <ellipse cx="185" cy="127" rx="15" ry="10" fill={T.river} opacity=".55"/>
-          {ROADS.map((d,i)=><path key={i} d={d} stroke={T.road} strokeWidth="1.6" strokeDasharray="2.5 6"/>)}
         </g>
         <g>
           <circle cx="760" cy="400" r="96" fill="url(#craterG)"/>
